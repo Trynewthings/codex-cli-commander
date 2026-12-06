@@ -36,6 +36,18 @@ If `codex` is missing or not authenticated, stop and report the exact prerequisi
 
 3. Choose a dedicated state directory for this mission (for example `/tmp/codex-cmd-<short-task-name>`).
 
+#### Select a worker model and reasoning effort
+
+When asked which models or effort levels are available, run `codex debug models` in the worker's CLI environment. For each entry in `models` with `visibility` equal to `list`, report its `slug` and the `effort` values in `supported_reasoning_levels`. On CLI versions without that command, open the interactive Codex model picker with `/model`.
+
+Honor the user's model and effort independently. On either helper command (`start` or `resume`), append the corresponding options shown below, substituting a model slug and an effort supported by that model:
+
+```bash
+--model "$MODEL" --extra-arg=-c --extra-arg="model_reasoning_effort=$EFFORT"
+```
+
+For a new session, omit either override to use the CLI default for that setting. On resume, omitted options inherit the session's saved values. Supplying any `--extra-arg` on resume replaces the saved extra argument list, so include any other overrides that should carry forward.
+
 ### Step 2: Launch Turn 1 (Start)
 
 Craft a focused, self-contained initial directive for Codex that specifies:
